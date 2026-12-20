@@ -124,6 +124,10 @@ section.block{padding-block:clamp(56px,8vw,104px)}
 .steps p{font-size:.92rem;color:var(--navy-soft)}
 @media (max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.steps{grid-template-columns:1fr}}
+.sprout{margin:0}
+.sprout img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 10px 30px rgba(27,42,74,.12)}
+.sprout-start{max-width:46em;margin:1.8rem auto 0;text-align:center;color:var(--navy-soft)}
+.sprout-start b{color:var(--navy)}
 
 /* about */
 .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,5vw,72px);align-items:center}
