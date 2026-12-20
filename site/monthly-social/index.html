@@ -75,7 +75,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
   </div></section>
   <section class="block services" id="plans"><div class="wrap">
     <div class="head"><div><p class="eyebrow">Plans</p><h2>Pick what fits this season</h2></div><p>Change plans anytime as your business grows. Returning clients and nonprofits get 5% off.</p></div>
-    <div class="tiers"><article class="tier"><p class="tag">Start here</p><h3>Starter</h3><p class="price"><b>$595<small>/month</small></b></p><p class="pitch">A steady, polished presence.</p><ul><li>8 feed posts a month (about 2 a week)</li><li>30-minute planning call each month</li><li>1 round of revisions per batch</li><li>Sized for Instagram, Facebook and LinkedIn</li></ul><a class="btn btn-line" href="https://calendar.app.google/HnmJ462Fce4tVTCG9" rel="noopener" target="_blank">Choose Starter</a></article><article class="tier pop"><svg class="sprig" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" fill="url(#sprig)"/></svg><p class="tag">Most popular</p><h3>Growth</h3><p class="price"><b>$895<small>/month</small></b></p><p class="pitch">Show up more and give stories some love.</p><ul><li>12 feed posts a month (about 3 a week)</li><li>4 story graphics</li><li>Everything in Starter</li></ul><a class="btn" href="https://calendar.app.google/HnmJ462Fce4tVTCG9" rel="noopener" target="_blank">Choose Growth</a></article><article class="tier"><p class="tag">All in</p><h3>Signature</h3><p class="price"><b>$1,295<small>/month</small></b></p><p class="pitch">For launches, busy seasons and growing brands.</p><ul><li>16 feed posts a month, including 2 carousels</li><li>8 story graphics</li><li>Everything in Growth</li></ul><a class="btn btn-line" href="https://calendar.app.google/HnmJ462Fce4tVTCG9" rel="noopener" target="_blank">Choose Signature</a></article></div>
+    <div class="tiers"><article class="tier"><p class="tag">Start here</p><h3>Starter</h3><p class="price"><b>$595<small>/month</small></b></p><p class="pitch">A steady, polished presence.</p><ul><li>8 feed posts a month (about 2 a week)</li><li>30-minute planning call each month</li><li>1 round of revisions per batch</li><li>Sized for Instagram, Facebook and LinkedIn</li></ul><a class="btn btn-line" href="#signup" data-plan="Starter">Choose Starter</a></article><article class="tier pop"><svg class="sprig" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" fill="url(#sprig)"/></svg><p class="tag">Most popular</p><h3>Growth</h3><p class="price"><b>$895<small>/month</small></b></p><p class="pitch">Show up more and give stories some love.</p><ul><li>12 feed posts a month (about 3 a week)</li><li>4 story graphics</li><li>Everything in Starter</li></ul><a class="btn" href="#signup" data-plan="Growth">Choose Growth</a></article><article class="tier"><p class="tag">All in</p><h3>Signature</h3><p class="price"><b>$1,295<small>/month</small></b></p><p class="pitch">For launches, busy seasons and growing brands.</p><ul><li>16 feed posts a month, including 2 carousels</li><li>8 story graphics</li><li>Everything in Growth</li></ul><a class="btn btn-line" href="#signup" data-plan="Signature">Choose Signature</a></article></div>
     <p class="addon">Want the words done too? Add captions written in your brand voice for $150/month.</p>
   </div></section>
   
@@ -88,14 +88,32 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
     <ul class="fine-list"><li>3-month minimum, then month to month. Cancel anytime with 30 days&#x27; notice.</li><li>Billed automatically each month.</li><li>Posts don&#x27;t roll over to the next month.</li><li>I design with your product photos and brand assets. Photo shoots, video and posting or scheduling aren&#x27;t included.</li></ul>
   </div></section>
   <div class="wrap" style="padding-bottom:clamp(48px,7vw,88px)">
-    <section class="cta-band">
+    <section class="cta-band signup" id="signup">
       <svg class="sprig" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" fill="url(#sprig)"/></svg>
-      <p class="eyebrow" style="color:var(--ivory)">Let's keep going</p>
-      <h2>Ready to keep your brand showing up?</h2>
-      <p>Book a quick call, tell me which plan you have in mind, and I&#x27;ll send everything you need to get started. Not sure which plan fits? We&#x27;ll figure it out together.</p>
-      <div class="btns"><a class="btn" href="https://calendar.app.google/HnmJ462Fce4tVTCG9" rel="noopener" target="_blank">Book a quick call to get started</a><a class="btn ghost" href="#plans">Compare plans</a></div>
+      <div class="signup-copy">
+        <p class="eyebrow" style="color:var(--ivory)">Sign up</p>
+        <h2>Ready to keep your brand showing up?</h2>
+        <p>Pick your plan and send this short form. There&#x27;s nothing to pay today: I&#x27;ll email you a simple agreement and your first invoice to get us started.</p>
+        <p class="small">Not sure which plan fits? <a href="https://calendar.app.google/HnmJ462Fce4tVTCG9" rel="noopener" target="_blank">Book a quick call</a> and we'll figure it out together.</p>
+      </div>
+      <form name="monthly-social-signup" method="POST" action="/thanks/signup/" data-netlify="true" netlify-honeypot="company_website">
+        <input type="hidden" name="form-name" value="monthly-social-signup">
+        <input type="hidden" name="Offer" value="Monthly Social Media Design">
+        <p class="hp"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
+        <div class="f"><label for="su-name">Your name</label><input id="su-name" name="Name" autocomplete="name" required></div>
+        <div class="f"><label for="su-email">Email</label><input id="su-email" name="Email" type="email" autocomplete="email" required></div>
+        <div class="f full"><label for="su-biz">Business name</label><input id="su-biz" name="Business name" autocomplete="organization" required></div>
+        <div class="f full"><span class="lbl">Your plan</span><div class="chips"><label><input type="radio" name="Plan" value="Starter ($595/month)" data-plan="Starter" required>Starter · $595/month</label><label><input type="radio" name="Plan" value="Growth ($895/month)" data-plan="Growth" required>Growth · $895/month</label><label><input type="radio" name="Plan" value="Signature ($1,295/month)" data-plan="Signature" required>Signature · $1,295/month</label></div></div>
+        <div class="f full"><span class="lbl">Add-on</span><div class="chips"><label><input type="checkbox" name="Captions add-on" value="Yes (+$150/month)">Captions written for me (+$150/month)</label></div></div>
+        <div class="f full"><label for="su-notes">Anything I should know? <span style="font-weight:400">(optional)</span></label><textarea id="su-notes" name="Notes" placeholder="Start date, upcoming launches, questions..."></textarea></div>
+        <button class="btn btn-fill" type="submit">Sign me up</button>
+      </form>
     </section>
   </div>
+<script>
+document.querySelectorAll('a[data-plan]').forEach(function(a){a.addEventListener('click',function(){
+  var r=document.querySelector('#signup input[name="Plan"][data-plan="'+a.dataset.plan+'"]');if(r)r.checked=true;})});
+</script>
 </main>
 <footer class="foot">
   <svg class="sprig" width="100%" height="100%" aria-hidden="true" style="position:absolute;inset:0;opacity:.12"><rect width="100%" height="100%" fill="url(#sprig)"/></svg>
