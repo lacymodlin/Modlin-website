@@ -48,8 +48,8 @@ OFFERS = [
             "I design with your product photos and brand assets. Photo shoots, video and posting or scheduling aren't included.",
         ],
         "cta_h": "Ready to keep your brand showing up?",
-        "cta_p": "Book a quick call, tell me which plan you have in mind, and I'll send everything you need to get started. Not sure which plan fits? We'll figure it out together.",
-        "subject": "Monthly social media design",
+        "cta_p": "Pick your plan and send this short form. There's nothing to pay today: I'll email you a simple agreement and your first invoice to get us started.",
+        "form": "monthly-social-signup",
     },
     {
         "slug": "brand-care",
@@ -90,8 +90,8 @@ OFFERS = [
             "Printing costs are billed separately.",
         ],
         "cta_h": "Keep your brand looking its best.",
-        "cta_p": "Book a quick call, tell me which plan you have in mind, and I'll send everything you need to get started.",
-        "subject": "Brand Care",
+        "cta_p": "Pick your plan and send this short form. There's nothing to pay today: I'll email you a simple agreement and your first invoice to get us started.",
+        "form": "brand-care-signup",
     },
 ]
 
@@ -101,7 +101,7 @@ def offer_page(o):
         tag, name, price, per, pitch, items, pop = t
         lis = ''.join(f'<li>{esc(i)}</li>' for i in items)
         sprig = '<svg class="sprig" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" fill="url(#sprig)"/></svg>' if pop else ''
-        btn = f'<a class="btn{"" if pop else " btn-line"}" href="{DISCOVERY}" rel="noopener" target="_blank">Choose {esc(name)}</a>'
+        btn = f'<a class="btn{"" if pop else " btn-line"}" href="#signup" data-plan="{esc(name)}">Choose {esc(name)}</a>'
         return (f'<article class="tier{" pop" if pop else ""}">{sprig}<p class="tag">{esc(tag)}</p><h3>{esc(name)}</h3>'
                 f'<p class="price"><b>{price}<small>{per}</small></b></p><p class="pitch">{esc(pitch)}</p><ul>{lis}</ul>{btn}</article>')
     tiers = ''.join(tier(t) for t in o['tiers'])
@@ -136,12 +136,46 @@ def offer_page(o):
     <ul class="fine-list">{fine}</ul>
   </div></section>
   <div class="wrap" style="padding-bottom:clamp(48px,7vw,88px)">
-    <section class="cta-band">
+    <section class="cta-band signup" id="signup">
       <svg class="sprig" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" fill="url(#sprig)"/></svg>
-      <p class="eyebrow" style="color:var(--ivory)">Let's keep going</p>
-      <h2>{esc(o['cta_h'])}</h2>
-      <p>{esc(o['cta_p'])}</p>
-      <div class="btns"><a class="btn" href="{DISCOVERY}" rel="noopener" target="_blank">Book a quick call to get started</a><a class="btn ghost" href="#plans">Compare plans</a></div>
+      <div class="signup-copy">
+        <p class="eyebrow" style="color:var(--ivory)">Sign up</p>
+        <h2>{esc(o['cta_h'])}</h2>
+        <p>{esc(o['cta_p'])}</p>
+        <p class="small">Not sure which plan fits? <a href="{DISCOVERY}" rel="noopener" target="_blank">Book a quick call</a> and we'll figure it out together.</p>
+      </div>
+      {signup_form(o)}
     </section>
   </div>
+<script>
+document.querySelectorAll('a[data-plan]').forEach(function(a){{a.addEventListener('click',function(){{
+  var r=document.querySelector('#signup input[name="Plan"][data-plan="'+a.dataset.plan+'"]');if(r)r.checked=true;}})}});
+</script>
 </main>"""
+
+
+def signup_form(o):
+    """Netlify form. Field names are what the Zapier workflow reads: Name, Email, Business name, Plan, Captions add-on, Notes."""
+    plans = ''.join(
+        f'<label><input type="radio" name="Plan" value="{esc(n)} ({p}{per})" data-plan="{esc(n)}" required>{esc(n)} · {p}{per}</label>'
+        for _, n, p, per, *_ in o['tiers'])
+    captions = ('<div class="f full"><span class="lbl">Add-on</span><div class="chips"><label><input type="checkbox" name="Captions add-on" value="Yes (+$150/month)">'
+                'Captions written for me (+$150/month)</label></div></div>') if o.get('addon') else ''
+    return f'''<form name="{o['form']}" method="POST" action="/thanks/signup/" data-netlify="true" netlify-honeypot="company_website">
+        <input type="hidden" name="form-name" value="{o['form']}">
+        <input type="hidden" name="Offer" value="{esc(o['title'].split(':')[0])}">
+        <p class="hp"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
+        <div class="f"><label for="su-name">Your name</label><input id="su-name" name="Name" autocomplete="name" required></div>
+        <div class="f"><label for="su-email">Email</label><input id="su-email" name="Email" type="email" autocomplete="email" required></div>
+        <div class="f full"><label for="su-biz">Business name</label><input id="su-biz" name="Business name" autocomplete="organization" required></div>
+        <div class="f full"><span class="lbl">Your plan</span><div class="chips">{plans}</div></div>
+        {captions}
+        <div class="f full"><label for="su-notes">Anything I should know? <span style="font-weight:400">(optional)</span></label><textarea id="su-notes" name="Notes" placeholder="Start date, upcoming launches, questions..."></textarea></div>
+        <button class="btn btn-fill" type="submit">Sign me up</button>
+      </form>'''
+
+
+SIGNUP_THANKS = '''<main><div class="wrap"><section class="simple">
+<p class="eyebrow">Sign-up received</p><h1>You're in! I can't wait to keep building your brand.</h1>
+<p>I'll email you a simple agreement and your first invoice soon. Once those are done, we'll set up your first month.</p>
+<a class="btn btn-fill" href="/">Back to the home page</a></section></div></main>'''

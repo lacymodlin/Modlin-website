@@ -76,7 +76,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
   </div></section>
   <section class="block services" id="plans"><div class="wrap">
     <div class="head"><div><p class="eyebrow">Plans</p><h2>Pick what fits this season</h2></div><p>Change plans anytime as your business grows. Returning clients and nonprofits get 5% off.</p></div>
-    <div class="tiers two"><article class="tier"><p class="tag">Light support</p><h3>Essentials</h3><p class="price"><b>$440<small>/month</small></b></p><p class="pitch">For the occasional update or two.</p><ul><li>4 design hours each month</li><li>Send requests anytime by email</li><li>Most requests done in 3 business days</li><li>Unused hours roll over for 1 month</li></ul><a class="btn btn-line" href="https://calendar.app.google/HnmJ462Fce4tVTCG9" rel="noopener" target="_blank">Choose Essentials</a></article><article class="tier pop"><svg class="sprig" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" fill="url(#sprig)"/></svg><p class="tag">Most popular</p><h3>Plus</h3><p class="price"><b>$840<small>/month</small></b></p><p class="pitch">For brands with something new every week.</p><ul><li>8 design hours each month</li><li>Your requests go first in my queue</li><li>Everything in Essentials</li></ul><a class="btn" href="https://calendar.app.google/HnmJ462Fce4tVTCG9" rel="noopener" target="_blank">Choose Plus</a></article></div>
+    <div class="tiers two"><article class="tier"><p class="tag">Light support</p><h3>Essentials</h3><p class="price"><b>$440<small>/month</small></b></p><p class="pitch">For the occasional update or two.</p><ul><li>4 design hours each month</li><li>Send requests anytime by email</li><li>Most requests done in 3 business days</li><li>Unused hours roll over for 1 month</li></ul><a class="btn btn-line" href="#signup" data-plan="Essentials">Choose Essentials</a></article><article class="tier pop"><svg class="sprig" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" fill="url(#sprig)"/></svg><p class="tag">Most popular</p><h3>Plus</h3><p class="price"><b>$840<small>/month</small></b></p><p class="pitch">For brands with something new every week.</p><ul><li>8 design hours each month</li><li>Your requests go first in my queue</li><li>Everything in Essentials</li></ul><a class="btn" href="#signup" data-plan="Plus">Choose Plus</a></article></div>
     
   </div></section>
   <section class="block uses"><div class="wrap"><div class="head"><div><p class="eyebrow">What you can use it for</p><h2>Anything your brand needs, big or small</h2></div></div><ul class="use-list"><li>Sale and event flyers</li><li>Product label and packaging updates</li><li>Business cards for new team members</li><li>Social graphics and template tweaks</li><li>Email headers and newsletter graphics</li><li>Website text and photo updates</li><li>Menus, price lists and signage</li><li>Presentation and pitch deck slides</li></ul></div></section>
@@ -89,14 +89,32 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
     <ul class="fine-list"><li>3-month minimum, then month to month. Cancel anytime with 30 days&#x27; notice.</li><li>Billed automatically each month.</li><li>Bigger projects, like a new product line&#x27;s packaging, are quoted separately.</li><li>Printing costs are billed separately.</li></ul>
   </div></section>
   <div class="wrap" style="padding-bottom:clamp(48px,7vw,88px)">
-    <section class="cta-band">
+    <section class="cta-band signup" id="signup">
       <svg class="sprig" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" fill="url(#sprig)"/></svg>
-      <p class="eyebrow" style="color:var(--ivory)">Let's keep going</p>
-      <h2>Keep your brand looking its best.</h2>
-      <p>Book a quick call, tell me which plan you have in mind, and I&#x27;ll send everything you need to get started.</p>
-      <div class="btns"><a class="btn" href="https://calendar.app.google/HnmJ462Fce4tVTCG9" rel="noopener" target="_blank">Book a quick call to get started</a><a class="btn ghost" href="#plans">Compare plans</a></div>
+      <div class="signup-copy">
+        <p class="eyebrow" style="color:var(--ivory)">Sign up</p>
+        <h2>Keep your brand looking its best.</h2>
+        <p>Pick your plan and send this short form. There&#x27;s nothing to pay today: I&#x27;ll email you a simple agreement and your first invoice to get us started.</p>
+        <p class="small">Not sure which plan fits? <a href="https://calendar.app.google/HnmJ462Fce4tVTCG9" rel="noopener" target="_blank">Book a quick call</a> and we'll figure it out together.</p>
+      </div>
+      <form name="brand-care-signup" method="POST" action="/thanks/signup/" data-netlify="true" netlify-honeypot="company_website">
+        <input type="hidden" name="form-name" value="brand-care-signup">
+        <input type="hidden" name="Offer" value="Brand Care">
+        <p class="hp"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
+        <div class="f"><label for="su-name">Your name</label><input id="su-name" name="Name" autocomplete="name" required></div>
+        <div class="f"><label for="su-email">Email</label><input id="su-email" name="Email" type="email" autocomplete="email" required></div>
+        <div class="f full"><label for="su-biz">Business name</label><input id="su-biz" name="Business name" autocomplete="organization" required></div>
+        <div class="f full"><span class="lbl">Your plan</span><div class="chips"><label><input type="radio" name="Plan" value="Essentials ($440/month)" data-plan="Essentials" required>Essentials · $440/month</label><label><input type="radio" name="Plan" value="Plus ($840/month)" data-plan="Plus" required>Plus · $840/month</label></div></div>
+        
+        <div class="f full"><label for="su-notes">Anything I should know? <span style="font-weight:400">(optional)</span></label><textarea id="su-notes" name="Notes" placeholder="Start date, upcoming launches, questions..."></textarea></div>
+        <button class="btn btn-fill" type="submit">Sign me up</button>
+      </form>
     </section>
   </div>
+<script>
+document.querySelectorAll('a[data-plan]').forEach(function(a){a.addEventListener('click',function(){
+  var r=document.querySelector('#signup input[name="Plan"][data-plan="'+a.dataset.plan+'"]');if(r)r.checked=true;})});
+</script>
 </main>
 <footer class="foot">
   <svg class="sprig" width="100%" height="100%" aria-hidden="true" style="position:absolute;inset:0;opacity:.12"><rect width="100%" height="100%" fill="url(#sprig)"/></svg>

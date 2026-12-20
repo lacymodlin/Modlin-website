@@ -4,7 +4,7 @@ Run: python3 build.py   (then deploy the site/ folder)."""
 import os, re, shutil, json, html, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from projects import PROJECTS
-from offers import OFFERS, offer_page
+from offers import OFFERS, offer_page, SIGNUP_THANKS
 HERE=os.path.dirname(os.path.abspath(__file__))
 OUT=os.path.join(HERE,'..','site')
 P=lambda n: open(os.path.join(HERE,n)).read()
@@ -214,6 +214,7 @@ def build():
 <p>Keep an eye on your inbox for a note from lacy@modlindesigns.com. In the meantime, feel free to look through more of my work.</p>
 <a class="btn btn-fill" href="/#work">See my work</a></section></div></main>'''
     w('thanks/index.html',page('Thank you | Modlin Designs','Your inquiry was sent.',thanks,path='/thanks/',noindex=True))
+    w('thanks/signup/index.html',page("You're signed up | Modlin Designs",'Your plan sign-up was sent.',SIGNUP_THANKS,path='/thanks/signup/',noindex=True))
     nf='''<main><div class="wrap"><section class="simple"><p class="eyebrow">Page not found</p><h1>This page wandered off.</h1>
 <p>Let's get you back on track.</p><a class="btn btn-fill" href="/">Go to the home page</a></section></div></main>'''
     w('404.html',page('Page not found | Modlin Designs','Page not found.',nf,noindex=True,canonical=False))
