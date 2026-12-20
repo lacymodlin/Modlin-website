@@ -4,6 +4,7 @@ Run: python3 build.py   (then deploy the site/ folder)."""
 import os, re, shutil, json, html, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from projects import PROJECTS
+from offers import OFFERS, offer_page
 HERE=os.path.dirname(os.path.abspath(__file__))
 OUT=os.path.join(HERE,'..','site')
 P=lambda n: open(os.path.join(HERE,n)).read()
@@ -204,6 +205,9 @@ def build():
               {"@type":"ListItem","position":3,"name":p['title'],"item":SITE+path}]}
         w(f"projects/{p['slug']}/index.html",page(f"{p['title']} {p.get('seo_title','Brand Design')} | Modlin Designs",desc,project_page(p,nxt),
             path=path,image=f"/assets/projects/{p['slug']}/{p['cover'][0]}",jsonld=[work,crumbs],og_type='article'))
+
+    for o in OFFERS:  # client-portal offer pages: noindex, not in nav or sitemap yet
+        w(f"{o['slug']}/index.html",page(f"{o['title']} | Modlin Designs",o['desc'],offer_page(o),path=f"/{o['slug']}/",noindex=True))
 
     thanks=f'''<main><div class="wrap"><section class="simple">
 <p class="eyebrow">Inquiry received</p><h1>Thank you! I'll be in touch soon.</h1>
