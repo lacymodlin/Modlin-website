@@ -15,6 +15,21 @@ SITE='https://modlindesigns.com'
 GA_ID='G-ZZ0NEK3RG8'  # Google Analytics 4 measurement ID
 INSTAGRAM='https://www.instagram.com/modlindesigns/'
 
+NAV=[('/work/','Work'),('/services/','Services'),('/process/','Process'),('/about/','About')]
+
+def nav_links(path):
+    cur=lambda u: ' aria-current="page"' if path==u or (u=='/work/' and path.startswith('/projects/')) else ''
+    return '\n'.join(f'      <li><a href="{u}"{cur(u)}>{t}</a></li>' for u,t in NAV)
+
+# Each main section has its own page so Google Analytics can track it: (path, part in pages/, title, description)
+SUBPAGES=[
+    ('/work/','work','Brand Design Portfolio | Modlin Designs','Brand identity, logo and print projects by Lacy Modlin of Modlin Designs, a brand designer for natural skincare, cosmetics and wellness brands.'),
+    ('/services/','services','Branding Packages for Beauty Brands | Modlin Designs','Three branding packages for natural beauty brands: The Foundation from $2,700, The Brand Partnership from $4,800 and The Full Brand Experience from $8,000.'),
+    ('/process/','process','The SPROUT Method Branding Process | Modlin Designs','How branding with Modlin Designs works: The SPROUT Method, six stages from strategy to launch, with a private client portal at every step.'),
+    ('/about/','about','About Lacy Modlin, Brand Designer | Modlin Designs','Meet Lacy Modlin, a brand and packaging designer in Newbury Park, California, who designs for natural skincare, cosmetics and wellness founders.'),
+    ('/contact/','contact','Start Your Inquiry | Modlin Designs','Tell me about your beauty brand. If we are a fit, you will get a link to book a free 15-minute discovery call.'),
+]
+
 def page(title, desc, body, path='/', image='/assets/img/og-image.jpg', jsonld=None, noindex=False, og_type='website', canonical=True):
     ld=''.join(f'<script type="application/ld+json">{json.dumps(j,ensure_ascii=False)}</script>\n' for j in (jsonld or []))
     robots='<meta name="robots" content="noindex">\n' if noindex else ''
@@ -59,13 +74,9 @@ def page(title, desc, body, path='/', image='/assets/img/og-image.jpg', jsonld=N
   <div class="wrap nav">
     <a class="brand" href="/" aria-label="Modlin Designs home"><svg><use href="#logo"/></svg>Modlin Designs</a>
     <ul id="nav-links">
-      <li><a href="/#work">Work</a></li>
-      <li><a href="/#services">Services</a></li>
-      <li><a href="/#process">Process</a></li>
-      <li><a href="/#about">About</a></li>
-      <li><a href="/#reviews">Reviews</a></li>
+{nav_links(path)}
     </ul>
-    <a class="btn btn-fill" href="/#inquire"><span class="long">Start your inquiry</span><span class="short">Inquire</span></a>
+    <a class="btn btn-fill" href="/contact/"><span class="long">Start your inquiry</span><span class="short">Inquire</span></a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -81,7 +92,7 @@ document.addEventListener('keydown',function(e){{if(e.key==='Escape')set(false)}
   <svg class="sprig" width="100%" height="100%" aria-hidden="true" style="position:absolute;inset:0;opacity:.12"><rect width="100%" height="100%" fill="url(#sprig)"/></svg>
   <div class="wrap">
     <a class="brand" href="/"><svg><use href="#logo"/></svg>Modlin Designs</a>
-    <nav><a href="/#work">Work</a><a href="/#services">Services</a><a href="/#about">About</a><a href="/#inquire">Inquire</a><a href="{INSTAGRAM}" rel="noopener me" target="_blank">Instagram</a></nav>
+    <nav><a href="/work/">Work</a><a href="/services/">Services</a><a href="/process/">Process</a><a href="/about/">About</a><a href="/contact/">Inquire</a><a href="{INSTAGRAM}" rel="noopener me" target="_blank">Instagram</a></nav>
     <small>Brand &amp; graphic designer for natural beauty brands · Based in Newbury Park, California, working with brands across the US</small>
     <small>lacy@modlindesigns.com · © 2026 Modlin Designs</small>
   </div>
@@ -135,7 +146,7 @@ def project_page(p, nxt):
     nxt_link = f'<a href="/projects/{nxt["slug"]}/" style="text-align:right"><span>Next project</span>{esc(nxt["title"])}</a>' if nxt else ''
     return f"""<main><div class="wrap">
     <section class="case-hero">
-      <p class="crumb"><a href="/#work">Work</a><span>/</span><span>{esc(p['title'])}</span></p>
+      <p class="crumb"><a href="/work/">Work</a><span>/</span><span>{esc(p['title'])}</span></p>
       <p class="eyebrow">{esc(p['category'])}</p>
       <h1>{esc(p['title'])}</h1>
       <p class="lede">{esc(p['summary'])}</p>
@@ -150,9 +161,9 @@ def project_page(p, nxt):
       <p class="eyebrow" style="color:var(--ivory)">Your brand next</p>
       <h2>Love how this turned out? Let's make yours next.</h2>
       <p>Tell me about your brand and I'll get back to you personally. If we're a fit, you'll get a link to a free 15-minute discovery call.</p>
-      <div class="btns"><a class="btn" href="/#inquire">Start your inquiry</a><a class="btn ghost" href="/#services">See packages</a></div>
+      <div class="btns"><a class="btn" href="/contact/">Start your inquiry</a><a class="btn ghost" href="/services/">See packages</a></div>
     </section>
-    <nav class="next" aria-label="More projects"><a href="/#work"><span>Back</span>All work</a>{nxt_link}</nav>
+    <nav class="next" aria-label="More projects"><a href="/work/"><span>Back</span>All work</a>{nxt_link}</nav>
   </div></main>"""
 
 def work_cards(total=0):
@@ -171,13 +182,8 @@ def build():
     logo=open(A+'/logo.svg').read().replace('stroke: #000;','stroke: #B5543A; fill: #B5543A;')
     open(OUT+'/assets/img/favicon.svg','w').write(logo)
 
-    home=P('part-home.html')
-    home=re.sub(r'<form id="inq".*?</form>',FORM,home,flags=re.S)
-    home=re.sub(r'<div class="work-grid">.*?</div>\n    </div>\n  </section>', lambda m: '<div class="work-grid">\n        '+work_cards()+'\n      </div>\n    </div>\n  </section>', home, count=1, flags=re.S)
-    home=home.replace(' <a href="#case" style="color:var(--terra);font-weight:700">See the project page</a>','')
-    home=home.replace('<a class="btn" href="#reviews">Read all reviews on Google</a>','<a class="btn" href="GOOGLE_REVIEWS_URL" rel="noopener">Read all reviews on Google</a>')
-    home=home.replace('href="#inquire"','href="/#inquire"').replace('href="#work"','href="/#work"')
-    home='<main id="top">'+home+'</main>'
+    part=lambda n: P('pages/'+n+'.html').replace('<!--WORK_CARDS-->',work_cards()).replace('<!--FORM-->',FORM)
+    home='<main id="top">\n'+part('home')+'</main>'
     w=lambda rel,html: (os.makedirs(os.path.dirname(OUT+'/'+rel),exist_ok=True), open(OUT+'/'+rel,'w').write(html))
     biz={"@context":"https://schema.org","@type":"ProfessionalService","@id":SITE+"/#business","name":"Modlin Designs","url":SITE+"/",
         "logo":SITE+"/assets/img/favicon.svg","image":SITE+"/assets/img/og-image.jpg","email":"lacy@modlindesigns.com",
@@ -185,11 +191,17 @@ def build():
         "address":{"@type":"PostalAddress","addressLocality":"Newbury Park","addressRegion":"CA","addressCountry":"US"},
         "areaServed":"United States","priceRange":"$$$","founder":{"@id":SITE+"/#lacy"},"sameAs":[INSTAGRAM],
         "knowsAbout":["Brand identity design","Packaging design","Logo design","Graphic design","Skincare branding","Cosmetics branding","Clean beauty branding","Brand strategy"]}
-    person={"@context":"https://schema.org","@type":"Person","@id":SITE+"/#lacy","name":"Lacy Modlin","jobTitle":"Brand Designer","worksFor":{"@id":SITE+"/#business"},"url":SITE+"/#about","sameAs":[INSTAGRAM]}
+    person={"@context":"https://schema.org","@type":"Person","@id":SITE+"/#lacy","name":"Lacy Modlin","jobTitle":"Brand Designer","worksFor":{"@id":SITE+"/#business"},"url":SITE+"/about/","sameAs":[INSTAGRAM]}
     site={"@context":"https://schema.org","@type":"WebSite","name":"Modlin Designs","url":SITE+"/"}
     w('index.html',page('Modlin Designs | Brand & Packaging Designer for Natural Beauty Brands',
         'Lacy Modlin designs brand identities and packaging for natural skincare, cosmetics and wellness brands. Strategy-led branding packages from $2,700.',home,
         jsonld=[biz,person,site]))
+
+    for u,n,t,d in SUBPAGES:
+        crumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+              {"@type":"ListItem","position":1,"name":"Home","item":SITE+"/"},
+              {"@type":"ListItem","position":2,"name":t.split(' | ')[0],"item":SITE+u}]}
+        w(u.strip('/')+'/index.html',page(t,d,'<main>\n'+part(n)+'</main>',path=u,jsonld=[crumbs]+([person] if n=='about' else [])))
 
     for i,p in enumerate(PROJECTS):
         shutil.copytree(os.path.join(A,'projects',p['slug']),OUT+'/assets/projects/'+p['slug'])
@@ -198,10 +210,10 @@ def build():
         desc=p['summary'] if len(p['summary'])<=158 else p['summary'][:155].rsplit(' ',1)[0]+'…'
         work={"@context":"https://schema.org","@type":"CreativeWork","name":p['title'],"headline":f"{p['title']}: {p['category']}","description":p['summary'],
               "url":SITE+path,"image":SITE+f"/assets/projects/{p['slug']}/{p['cover'][0]}","genre":p['category'],
-              "creator":{"@type":"Person","name":"Lacy Modlin","url":SITE+"/#about"},"publisher":{"@type":"Organization","name":"Modlin Designs","url":SITE+"/"}}
+              "creator":{"@type":"Person","name":"Lacy Modlin","url":SITE+"/about/"},"publisher":{"@type":"Organization","name":"Modlin Designs","url":SITE+"/"}}
         crumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
               {"@type":"ListItem","position":1,"name":"Home","item":SITE+"/"},
-              {"@type":"ListItem","position":2,"name":"Work","item":SITE+"/#work"},
+              {"@type":"ListItem","position":2,"name":"Work","item":SITE+"/work/"},
               {"@type":"ListItem","position":3,"name":p['title'],"item":SITE+path}]}
         w(f"projects/{p['slug']}/index.html",page(f"{p['title']} {p.get('seo_title','Brand Design')} | Modlin Designs",desc,project_page(p,nxt),
             path=path,image=f"/assets/projects/{p['slug']}/{p['cover'][0]}",jsonld=[work,crumbs],og_type='article'))
@@ -212,14 +224,14 @@ def build():
     thanks=f'''<main><div class="wrap"><section class="simple">
 <p class="eyebrow">Inquiry received</p><h1>Thank you! I'll be in touch soon.</h1>
 <p>Keep an eye on your inbox for a note from lacy@modlindesigns.com. In the meantime, feel free to look through more of my work.</p>
-<a class="btn btn-fill" href="/#work">See my work</a></section></div></main>'''
+<a class="btn btn-fill" href="/work/">See my work</a></section></div></main>'''
     w('thanks/index.html',page('Thank you | Modlin Designs','Your inquiry was sent.',thanks,path='/thanks/',noindex=True))
     nf='''<main><div class="wrap"><section class="simple"><p class="eyebrow">Page not found</p><h1>This page wandered off.</h1>
 <p>Let's get you back on track.</p><a class="btn btn-fill" href="/">Go to the home page</a></section></div></main>'''
     w('404.html',page('Page not found | Modlin Designs','Page not found.',nf,noindex=True,canonical=False))
     w('robots.txt','User-agent: *\nAllow: /\nSitemap: https://modlindesigns.com/sitemap.xml\n')
     import datetime; today=datetime.date.today().isoformat()
-    urls=['/']+[f"/projects/{p['slug']}/" for p in PROJECTS]
+    urls=['/']+[u for u,_,_,_ in SUBPAGES]+[f"/projects/{p['slug']}/" for p in PROJECTS]
     w('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+'</urlset>\n')
 
 if __name__=='__main__': build(); print('built',OUT)
