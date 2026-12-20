@@ -274,3 +274,13 @@ html{scroll-padding-top:84px;scroll-behavior:smooth}
 @media (max-width:900px){.offer .tiers.two{grid-template-columns:1fr}.use-list{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){.fine-list{grid-template-columns:1fr}}
 @media (max-width:440px){.use-list{grid-template-columns:1fr}}
+
+/* multi-page site (Dec 2026): each section has its own page */
+.head h1{font-size:clamp(2.2rem,4.6vw,3.4rem);margin-top:.6rem;max-width:16em}
+.about h1,.inq-side h1{font-size:clamp(2.1rem,4.2vw,3rem)}
+.more{margin-top:2.2rem}
+.more.center{text-align:center}
+.tiers.mini .tier{gap:.7rem}
+section.block.cta-wrap{padding-top:clamp(24px,4vw,48px)}
+.nav ul a[aria-current="page"]{color:var(--terra)}
+@media (min-width:821px){.nav ul a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}}
